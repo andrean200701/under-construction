@@ -1,18 +1,158 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="us-ascii">
-  
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Under Construction</title>
-  <!-- Bootstrap CSS -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-  <!-- Custom CSS -->
-  <link href="css/style.css" rel="stylesheet">
+  <title>Telegram Bot Controller</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f9;
+      margin: 0;
+      padding: 0;
+    }
+    .container {
+      max-width: 600px;
+      margin: 2rem auto;
+      padding: 1.5rem;
+      background: #fff;
+      box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+      border-radius: 8px;
+    }
+    .header {
+      font-size: 1.5rem;
+      font-weight: bold;
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: bold;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea,
+    .form-group button {
+      width: 100%;
+      padding: 0.75rem;
+      font-size: 1rem;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: #007BFF;
+      outline: none;
+    }
+    .rule-list {
+      margin: 1.5rem 0;
+    }
+    .rule-list-item {
+      display: flex;
+      justify-content: space-between;
+      background: #f9f9f9;
+      padding: 0.5rem 1rem;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      margin-bottom: 0.5rem;
+    }
+    .rule-list-item button {
+      background: #e74c3c;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .rule-list-item button:hover {
+      background: #c0392b;
+    }
+  </style>
 </head>
-<body dir="ltr" spellcheck="false" style="direction: ltr; min-height: 901px;" contenteditable="true">
-  <div class="under-construction">
-    <img src="img/under.png" alt="Under Construction">
-    <h1>Website Sedang Dibangun</h1>
-    <p>Kami akan segera hadir dengan tampilan baru yang lebih menarik!</p>
+<body>
+  <div class="container">
+    <div class="header">Telegram Bot Controller</div>
+
+    <div class="form-group">
+      <label for="bot-token">Telegram Bot Token</label>
+      <input type="text" id="bot-token" placeholder="Enter your bot token">
+    </div>
+
+    <div class="form-group">
+      <label for="rule">Add Rule for Bot</label>
+      <textarea id="rule" rows="3" placeholder="Write your rule here (e.g., Auto-reply to /start)"></textarea>
+    </div>
+
+    <div class="form-group">
+      <button id="add-rule">Add Rule</button>
+    </div>
+
+    <div class="rule-list">
+      <h3>Bot Rules</h3>
+      <div id="rules-container"></div>
+    </div>
+
+    <div class="form-group">
+      <button id="save-settings">Save Settings</button>
+    </div>
   </div>
 
+  <script>
+    const rules = [];
 
-</body></html>
+    document.getElementById('add-rule').addEventListener('click', function () {
+      const ruleText = document.getElementById('rule').value;
+
+      if (ruleText === '') {
+        alert('Rule cannot be empty');
+        return;
+      }
+
+      rules.push(ruleText);
+      renderRules();
+
+      document.getElementById('rule').value = '';
+    });
+
+    function renderRules() {
+      const rulesContainer = document.getElementById('rules-container');
+      rulesContainer.innerHTML = '';
+
+      rules.forEach((rule, index) => {
+        const ruleItem = document.createElement('div');
+        ruleItem.classList.add('rule-list-item');
+
+        ruleItem.innerHTML = `
+          <span>${rule}</span>
+          <button onclick="removeRule(${index})">Delete</button>
+        `;
+
+        rulesContainer.appendChild(ruleItem);
+      });
+    }
+
+    function removeRule(index) {
+      rules.splice(index, 1);
+      renderRules();
+    }
+
+    document.getElementById('save-settings').addEventListener('click', function () {
+      const token = document.getElementById('bot-token').value;
+
+      if (token === '') {
+        alert('Bot token is required');
+        return;
+      }
+
+      console.log('Bot Token:', token);
+      console.log('Rules:', rules);
+
+      alert('Settings saved successfully! (Check the console for details)');
+    });
+  </script>
+</body>
+</html>
